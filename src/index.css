@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 5%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 5%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 5%;
+
+    /* Dark blue – used for highlight/active areas 
+    --primary: 220 75% 18%;
+    --primary-foreground: 0 0% 100%; */
+
+    --primary: 265 95% 55%;
+--primary-dark: 255 100% 40%;
+--primary-foreground: 0 0% 100%;
+
+    
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 220 75% 18%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 0 0% 35%;
+
+    /* Red – used for links and CTAs */
+    --accent: 0 78% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
+    --ring: 220 75% 18%;
+
+    --radius: 0.5rem;
+
+    --link: 0 78% 48%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', system-ui, sans-serif;
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .nav-link {
+    @apply relative px-3 py-2 text-sm font-medium text-foreground transition-colors hover:text-accent;
+  }
+  .nav-link-active {
+    @apply bg-primary text-primary-foreground rounded-md;
+  }
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-primary;
+  }
+  .section-divider {
+    @apply h-1 w-16 bg-accent rounded-full mt-3 mb-6;
+  }
+  .card-bordered {
+    @apply border border-border rounded-lg bg-card p-6 transition-shadow hover:shadow-lg;
+  }
+  .text-link {
+    @apply text-accent hover:underline underline-offset-4;
+  }
+}
